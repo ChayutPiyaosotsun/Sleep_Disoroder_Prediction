@@ -57,7 +57,7 @@ def get_user_input():
     quality_of_sleep = get_input("Quality of Sleep (scale: 1-10): ", dtype=int, valid_values=list(range(1,11)))
     physical_activity_level = get_input("Physical Activity Level (minutes/day): ", dtype=int)
     stress_level = get_input("Stress Level (scale: 1-10): ", dtype=int, valid_values=list(range(1,11)))
-    bmi_category = get_input("BMI Category (Underweight, Normal, Overweight): ", valid_values=['Underweight', 'Normal', 'Overweight'])
+    bmi_category = get_input("BMI Category (Normal, Normal Weight, Overweight, Obese): ", valid_values=['Normal', 'Normal Weight', 'Overweight', 'Obese'])
     heart_rate = get_input("Heart Rate (bpm): ", dtype=int)
     daily_steps = get_input("Daily Steps: ", dtype=int)
 

@@ -1,57 +1,25 @@
-# Sleep Disorder Prediction
+# 😴 Sleep Disorder Prediction
 
-This project is focused on predicting sleep disorders based on various health and lifestyle attributes. It utilizes the [Sleep Health and Lifestyle Dataset](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/) from Kaggle.
+A Random Forest classifier that predicts whether a person has **no sleep disorder, insomnia or sleep apnea** from health and lifestyle data.
 
-## Dataset Overview
+## Data
 
-The dataset provides insights into individuals' sleeping habits and related lifestyle factors. The attributes include gender, age, occupation, sleep duration, quality of sleep, physical activity level, stress level, BMI category, heart rate, and daily steps. Using this data, the aim is to predict whether an individual has a sleep disorder.
+[Sleep Health and Lifestyle Dataset](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/) (Kaggle), 374 rows: None 219, Sleep Apnea 78, Insomnia 77.
 
-## Getting Started
+**Features:** gender, age, occupation, sleep duration, sleep quality, physical activity, stress level, BMI category, heart rate, daily steps.
 
-### Prerequisites
+## Pipeline
 
-- Python 3.x
-- Pandas
-- Scikit-learn
-- Joblib
-- Imbalanced-learn
+Label encoding → 80/20 split → standard scaling → SMOTE on the training set → `RandomForestClassifier` (100 trees).
 
-You can install the required packages using pip:
+## Run
 
-```
+```bash
 pip install pandas scikit-learn joblib imbalanced-learn
+python src/train_model.py   # run from the repository root
+python src/predict.py       # asks for the features, prints the prediction
 ```
 
-### Usage
+## Limitations
 
-1. **Data Preparation**:
-    - Download the dataset from [here](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/).
-    - Save the dataset in a `data/` directory within the project folder.
-
-2. **Training**:
-    - Run the training script to preprocess the data, train the model, and save it:
-    ```
-    python train.py
-    ```
-
-3. **Prediction**:
-    - Use the provided prediction script to make predictions on new data points:
-    ```
-    python predict.py
-    ```
-
-## Model
-
-The project uses the RandomForestClassifier from Scikit-learn for training the model. Data preprocessing steps include encoding categorical variables, standardizing numerical attributes, and handling class imbalances using SMOTE.
-
-## Resources
-
-- [Sleep Health and Lifestyle Dataset](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/)
-
-## Contributing
-
-If you wish to contribute to this project, please fork the repository and submit a pull request.
-
-## Acknowledgments
-
-- Thanks to Kaggle and the dataset creators for providing the Sleep Health and Lifestyle dataset.
+A small dataset, and the training script does not report test-set metrics yet. Not for medical use.
